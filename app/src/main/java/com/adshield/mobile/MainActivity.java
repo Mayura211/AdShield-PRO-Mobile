@@ -185,7 +185,7 @@ public class MainActivity extends Activity {
 
     @Override public void onTrimMemory(int level) {
         super.onTrimMemory(level);
-        if (!visible && session != null && level >= 20) {
+        if (!visible && session != null && (level >= 40 || level == 15)) {
             handler.removeCallbacks(releaseIdle);
             closeSession();
         }
