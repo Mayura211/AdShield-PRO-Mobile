@@ -3,10 +3,10 @@
 **Not a compiled APK.** No Android SDK/Gradle or dependency download was available in the creation environment. Build and real-device behavior remain unverified.
 
 ## Build
-- Use JDK 17, Gradle 8.13, Android SDK platform 36 and an Internet connection. Open this root in Android Studio; use installed Gradle 8.13 if prompted (there is no wrapper jar). Sync and Build > Generate App Bundles or APKs > Generate APKs, or use `gradle :app:assembleDebug` / `BUILD_APK.bat` on Windows with Gradle in PATH.
+- Use JDK 17, Gradle 9.6.0, Android Gradle Plugin 9.4.0, Android SDK platform 37.2 and an Internet connection. Open this root in Android Studio; use installed Gradle 9.6.0 if prompted (there is no wrapper jar). Sync and Build > Generate App Bundles or APKs > Generate APKs, or use `gradle :app:assembleDebug` / `BUILD_APK.bat` on Windows with Gradle in PATH.
 - Low-spec PC alternative: use a private GitHub repository with these project files (including `.github`); Actions > Build Android debug APK > Run workflow. Download the artifact after the build succeeds. GitHub usage limits apply. Do not distribute publicly before license compliance.
 - Output: `app/build/outputs/apk/debug/`. Choose arm64-v8a for most modern phones, armeabi-v7a for 32-bit Android, or universal when unsure. APK size depends on GeckoView; not a tiny browser. Debug APK is for private testing only.
-- Install APK on your phone from a trusted transfer; allow installation from that source only if needed. Android 7+ declared; actual device compatibility unverified.
+- Install APK on your phone from a trusted transfer; allow installation from that source only if needed. Android 8.0+ required (API 26); actual device compatibility unverified.
 
 ## Test
 1. Start on Wi-Fi. Wait for filter extension installed status. If initialization fails, retry; if still failing, capture Android Studio Logcat. The status confirms extension installation, not actual blocking.

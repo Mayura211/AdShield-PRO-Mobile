@@ -2,7 +2,7 @@
 cd /d "%~dp0"
 where gradle >nul 2>nul
 if errorlevel 1 (
- echo Gradle 8.13 and JDK 17 are required. Open this folder in Android Studio or use GitHub Actions.
+ echo Gradle 9.6.0 and JDK 17 are required. Open this folder in Android Studio or use GitHub Actions.
  pause
  exit /b 1
 )
