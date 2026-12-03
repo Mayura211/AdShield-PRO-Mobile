@@ -1,0 +1,1 @@
+AdShield PRO 2.5, independent local UI build based on uBO Lite 2026.1127.1828. Engine identical to V2.4 diagnostic build. GPL-3.0-or-later; original copyright notices retained. See ADSHIELD_README.txt. Not an official upstream release. No automatic upstream updates.

@@ -1,0 +1,108 @@
+{
+  "manifest_version": 3,
+  "name": "AdShield Mobile filtering test",
+  "version": "1.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mobile@adshield.local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ublock-filters",
+        "enabled": true,
+        "path": "rules/ublock-filters.json"
+      },
+      {
+        "id": "easylist",
+        "enabled": true,
+        "path": "rules/easylist.json"
+      },
+      {
+        "id": "easyprivacy",
+        "enabled": true,
+        "path": "rules/easyprivacy.json"
+      },
+      {
+        "id": "pgl",
+        "enabled": true,
+        "path": "rules/pgl.json"
+      },
+      {
+        "id": "ublock-badware",
+        "enabled": true,
+        "path": "rules/ublock-badware.json"
+      },
+      {
+        "id": "urlhaus-full",
+        "enabled": true,
+        "path": "rules/urlhaus-full.json"
+      },
+      {
+        "id": "adguard-mobile",
+        "enabled": true,
+        "path": "rules/adguard-mobile.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.facebook.com/*",
+        "*://*.instagram.com/*",
+        "*://*.tiktok.com/*"
+      ],
+      "js": [
+        "rulesets/scripting/scriptlet/main/scriptlet-begin.js",
+        "rulesets/scripting/scriptlet/main/ublock-filters.js",
+        "rulesets/scripting/scriptlet/main/easyprivacy.js",
+        "rulesets/scripting/scriptlet/main/ublock-badware.js",
+        "rulesets/scripting/scriptlet/main/adguard-mobile.js",
+        "rulesets/scripting/scriptlet/main/scriptlet-end.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.facebook.com/*",
+        "*://*.instagram.com/*",
+        "*://*.tiktok.com/*"
+      ],
+      "js": [
+        "rulesets/scripting/scriptlet/isolated/scriptlet-begin.js",
+        "rulesets/scripting/scriptlet/isolated/ublock-filters.js",
+        "rulesets/scripting/scriptlet/isolated/easyprivacy.js",
+        "rulesets/scripting/scriptlet/isolated/ublock-badware.js",
+        "rulesets/scripting/scriptlet/isolated/adguard-mobile.js",
+        "rulesets/scripting/scriptlet/isolated/scriptlet-end.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.facebook.com/*",
+        "*://*.instagram.com/*",
+        "*://*.tiktok.com/*"
+      ],
+      "css": [
+        "social.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
