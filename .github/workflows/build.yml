@@ -18,10 +18,10 @@ jobs:
         run: |
           SDK_MANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$SDK_MANAGER" ]; then SDK_MANAGER="$(command -v sdkmanager)"; fi
-          "$SDK_MANAGER" 'platforms;android-36' 'build-tools;36.0.0'
+          "$SDK_MANAGER" 'platforms;android-37' 'build-tools;36.0.0'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.13'
+          gradle-version: '9.4.1'
       - run: gradle :app:assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
