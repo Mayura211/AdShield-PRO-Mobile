@@ -5,7 +5,7 @@ Independent test build from the existing AdShield PRO Mobile code. This branch h
 - Opens the actual mobile YouTube website directly after local filtering initialization; no custom launcher or browser toolbar.
 - One GeckoView/session, no custom app shortcuts, tabs, VPN, proxy or background service.
 - Media suspension when hidden; release the browser session after 30 seconds in background or on memory pressure while hidden. On return, reload the last YouTube URL if released. Playback time and scroll position may be lost.
-- Top-level navigation is limited to HTTPS YouTube/youtu.be URLs. External links and Google account sign-in are not supported in this beta.
+- Top-level navigation is limited to HTTPS YouTube/youtu.be URLs. Google account sign-in requests offer a user-confirmed handoff to YouTube in an external browser. External browser login does not transfer to Basic; in-app authenticated YouTube is not supported. Basic filters do not apply outside the app. No account credentials, cookies or OAuth tokens are copied.
 - Keep the previously working GeckoView version and all network rules and scriptlet files. Content-script injection is restricted to YouTube.
 - Foreground RAM, battery, CPU and blocking performance require real-device comparison; no quantified improvement is claimed.
 

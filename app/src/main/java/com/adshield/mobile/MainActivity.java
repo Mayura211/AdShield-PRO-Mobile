@@ -1,6 +1,9 @@
 package com.adshield.mobile;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -24,6 +27,7 @@ public class MainActivity extends Activity {
     private TextView message;
     private boolean visible, ready, starting, canBack, full, destroyed;
     private String lastUrl = HOME;
+    private AlertDialog signInDialog;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable releaseIdle = () -> {
         if (!visible && !destroyed) closeSession();
@@ -55,6 +59,37 @@ public class MainActivity extends Activity {
             host = host.toLowerCase(Locale.ROOT);
             return host.equals("youtube.com") || host.endsWith(".youtube.com") || host.equals("youtu.be");
         } catch (Exception e) { return false; }
+    }
+
+    private boolean googleSignIn(String url) {
+        if (url == null) return false;
+        try {
+            Uri u = Uri.parse(url);
+            return "https".equalsIgnoreCase(u.getScheme())
+                && "accounts.google.com".equalsIgnoreCase(u.getHost())
+                && u.getUserInfo() == null;
+        } catch (Exception ignored) { return false; }
+    }
+
+    private void offerExternalSignIn() {
+        runOnUiThread(() -> {
+            if (destroyed || !visible || isFinishing() ||
+                (signInDialog != null && signInDialog.isShowing())) return;
+            signInDialog = new AlertDialog.Builder(this)
+                .setTitle("Google account sign-in")
+                .setMessage("Google may block sign-in inside embedded browsers. Open YouTube in your regular browser to sign in securely. The browser's login does not transfer to AdShield Basic, and Basic's ad filtering is not active there.")
+                .setNegativeButton("Stay in Basic", null)
+                .setPositiveButton("Open YouTube", (dialog, which) -> {
+                    try {
+                        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(HOME));
+                        intent.addCategory(Intent.CATEGORY_BROWSABLE);
+                        startActivity(Intent.createChooser(intent, "Choose your browser"));
+                    } catch (ActivityNotFoundException error) {
+                        Toast.makeText(this, "No browser available.", Toast.LENGTH_SHORT).show();
+                    }
+                }).create();
+            signInDialog.show();
+        });
     }
 
     private void showMessage(String value, boolean retry) {
@@ -103,7 +138,7 @@ public class MainActivity extends Activity {
             browser = new GeckoView(this);
             root.addView(browser, 0, new FrameLayout.LayoutParams(-1,-1));
             GeckoSessionSettings settings = new GeckoSessionSettings.Builder()
-                .suspendMediaWhenInactive(true).build();
+                .usePrivateMode(false).suspendMediaWhenInactive(true).build();
             session = new GeckoSession(settings);
             session.setNavigationDelegate(new GeckoSession.NavigationDelegate() {
                 @Override public void onCanGoBack(GeckoSession s, boolean value) {
@@ -114,11 +149,16 @@ public class MainActivity extends Activity {
                     if (s == session && allowed(url)) lastUrl = url;
                 }
                 @Override public GeckoResult<AllowOrDeny> onLoadRequest(GeckoSession s, LoadRequest r) {
+                    if (googleSignIn(r.uri)) {
+                        offerExternalSignIn();
+                        return GeckoResult.fromValue(AllowOrDeny.DENY);
+                    }
                     if (!allowed(r.uri)) return GeckoResult.fromValue(AllowOrDeny.DENY);
                     return null;
                 }
                 @Override public GeckoResult<GeckoSession> onNewSession(GeckoSession s, String url) {
-                    if (s == session && allowed(url)) s.loadUri(url);
+                    if (s == session && googleSignIn(url)) offerExternalSignIn();
+                    else if (s == session && allowed(url)) s.loadUri(url);
                     return null;
                 }
             });
@@ -204,6 +244,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         destroyed = true;
+        if (signInDialog != null) { signInDialog.dismiss(); signInDialog = null; }
         handler.removeCallbacks(releaseIdle);
         closeSession();
         super.onDestroy();
