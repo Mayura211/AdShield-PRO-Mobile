@@ -4,7 +4,7 @@ android {
  compileSdk {
    version = release(37) { minorApiLevel = 2 }
  }
- defaultConfig { applicationId 'com.adshield.mobile'; minSdk 26; targetSdk 35; versionCode 1; versionName '1.0.0-beta' }
+ defaultConfig { applicationId 'com.adshield.basic'; minSdk 26; targetSdk 35; versionCode 1; versionName '1.0.0-basic-beta' }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
  splits { abi { enable true; reset(); include 'armeabi-v7a', 'arm64-v8a'; universalApk true } }
 }

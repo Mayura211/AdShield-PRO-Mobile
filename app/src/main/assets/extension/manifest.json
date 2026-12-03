@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "AdShield Mobile filtering test",
+  "name": "AdShield Basic YouTube filtering",
   "version": "1.0.0",
   "browser_specific_settings": {
     "gecko": {
-      "id": "mobile@adshield.local",
+      "id": "basic@adshield.local",
       "strict_min_version": "128.0"
     }
   },
@@ -56,10 +56,7 @@
   "content_scripts": [
     {
       "matches": [
-        "*://*.youtube.com/*",
-        "*://*.facebook.com/*",
-        "*://*.instagram.com/*",
-        "*://*.tiktok.com/*"
+        "*://*.youtube.com/*"
       ],
       "js": [
         "rulesets/scripting/scriptlet/main/scriptlet-begin.js",
@@ -75,10 +72,7 @@
     },
     {
       "matches": [
-        "*://*.youtube.com/*",
-        "*://*.facebook.com/*",
-        "*://*.instagram.com/*",
-        "*://*.tiktok.com/*"
+        "*://*.youtube.com/*"
       ],
       "js": [
         "rulesets/scripting/scriptlet/isolated/scriptlet-begin.js",
@@ -94,10 +88,7 @@
     },
     {
       "matches": [
-        "*://*.youtube.com/*",
-        "*://*.facebook.com/*",
-        "*://*.instagram.com/*",
-        "*://*.tiktok.com/*"
+        "*://*.youtube.com/*"
       ],
       "css": [
         "social.css"
