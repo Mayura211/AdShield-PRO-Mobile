@@ -1,0 +1,1 @@
+Static validation: JSON, XML, rule identifiers, asset references, scriptlet byte equality, and Node.js syntax passed. 18689 static rules. Java compile not run; Java grammar parser unavailable. Android build, extension runtime, APK installation, playback, and data accounting untested.
