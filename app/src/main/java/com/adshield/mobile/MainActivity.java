@@ -39,13 +39,13 @@ public class MainActivity extends Activity {
         getWindow().setStatusBarColor(Color.BLACK);
         getWindow().setNavigationBarColor(Color.BLACK);
         root = new FrameLayout(this);
-        root.setBackgroundColor(Color.BLACK);
+        root.setBackgroundColor(Color.WHITE);
         message = new TextView(this);
-        message.setTextColor(Color.WHITE);
+        message.setTextColor(Color.rgb(190, 27, 48));
         message.setTextSize(15);
         message.setGravity(Gravity.CENTER);
         message.setPadding(24,24,24,24);
-        message.setText("Opening YouTube...");
+        message.setText("Opening Utube Basic...");
         root.addView(message, new FrameLayout.LayoutParams(-1,-1));
         setContentView(root);
     }
@@ -76,12 +76,12 @@ public class MainActivity extends Activity {
             if (destroyed || !visible || isFinishing() ||
                 (signInDialog != null && signInDialog.isShowing())) return;
             signInDialog = new AlertDialog.Builder(this)
-                .setTitle("Google account sign-in")
-                .setMessage("Google may block sign-in inside embedded browsers. Open YouTube in your regular browser to sign in securely. The browser's login does not transfer to AdShield Basic, and Basic's ad filtering is not active there.")
-                .setNegativeButton("Stay in Basic", null)
-                .setPositiveButton("Open YouTube", (dialog, which) -> {
+                .setTitle("YouTube account sign-in")
+                .setMessage("Utube Basic is independent of YouTube and Google. Google restricts embedded account sign-in. Open the official YouTube website in your browser to use your account. Your browser session stays in that browser; Utube Basic does not copy passwords, cookies or tokens, and its filtering does not apply outside this app.")
+                .setNegativeButton("Stay in Utube Basic", null)
+                .setPositiveButton("Open browser", (dialog, which) -> {
                     try {
-                        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(HOME));
+                        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(allowed(lastUrl) ? lastUrl : HOME));
                         intent.addCategory(Intent.CATEGORY_BROWSABLE);
                         startActivity(Intent.createChooser(intent, "Choose your browser"));
                     } catch (ActivityNotFoundException error) {
@@ -102,7 +102,7 @@ public class MainActivity extends Activity {
         if (starting || destroyed || !visible) return;
         if (ready) { openSession(); return; }
         starting = true;
-        showMessage("Opening YouTube...", false);
+        showMessage("Opening Utube Basic...", false);
         try {
             if (runtime == null) runtime = GeckoRuntime.create(getApplicationContext());
             runtime.getWebExtensionController().ensureBuiltIn(
@@ -117,7 +117,7 @@ public class MainActivity extends Activity {
                 });
                 return null;
             }, error -> {
-                android.util.Log.e("AdShieldBasic", "Filter initialization failed", error);
+                android.util.Log.e("UtubeBasic", "Filter initialization failed", error);
                 runOnUiThread(() -> {
                     if (destroyed) return;
                     starting = false;
@@ -127,7 +127,7 @@ public class MainActivity extends Activity {
             });
         } catch (Exception error) {
             starting = false;
-            android.util.Log.e("AdShieldBasic", "Runtime initialization failed", error);
+            android.util.Log.e("UtubeBasic", "Runtime initialization failed", error);
             showMessage("Could not start browser. Tap to retry.", true);
         }
     }
@@ -173,7 +173,7 @@ public class MainActivity extends Activity {
             session.loadUri(lastUrl);
             message.setVisibility(View.GONE);
         } catch (Exception error) {
-            android.util.Log.e("AdShieldBasic", "Browser session failed", error);
+            android.util.Log.e("UtubeBasic", "Browser session failed", error);
             closeSession();
             showMessage("Could not open YouTube. Tap to retry.", true);
         }
@@ -200,7 +200,7 @@ public class MainActivity extends Activity {
             root.removeView(oldView);
         }
         if (oldSession != null) oldSession.close();
-        if (!destroyed) showMessage("Opening YouTube...", false);
+        if (!destroyed) showMessage("Opening Utube Basic...", false);
     }
 
     @Override protected void onStart() {

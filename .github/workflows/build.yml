@@ -1,8 +1,8 @@
-name: Build AdShield Basic APK
+name: Build Utube Basic Experimental APK
 on:
   workflow_dispatch:
   push:
-    branches: [basic-youtube]
+    branches: [utube-basic-experimental]
 permissions:
   contents: read
 jobs:
@@ -26,18 +26,18 @@ jobs:
       - name: Upload arm64-v8a APK separately
         uses: actions/upload-artifact@v4
         with:
-          name: AdShield-Basic-arm64-v8a
+          name: Utube-Basic-arm64-v8a
           path: app/build/outputs/apk/debug/*arm64-v8a*.apk
           if-no-files-found: error
       - name: Upload armeabi-v7a APK separately
         uses: actions/upload-artifact@v4
         with:
-          name: AdShield-Basic-armeabi-v7a
+          name: Utube-Basic-armeabi-v7a
           path: app/build/outputs/apk/debug/*armeabi-v7a*.apk
           if-no-files-found: error
       - name: Upload universal APK separately
         uses: actions/upload-artifact@v4
         with:
-          name: AdShield-Basic-universal
+          name: Utube-Basic-universal
           path: app/build/outputs/apk/debug/*universal*.apk
           if-no-files-found: error
